@@ -26,3 +26,7 @@ test-results
 
 # Local reference photos are not application assets
 sources
+
+# Private local learning evidence and generated design explorations
+.local
+output

@@ -11,6 +11,8 @@ vi.mock('next/navigation', () => ({
 }));
 
 import { auth } from './auth';
+import type { Session } from 'next-auth';
+const sessionAuth = auth as () => Promise<Session | null>;
 import { redirect } from 'next/navigation';
 
 describe('auth-utils', () => {
@@ -29,7 +31,7 @@ describe('auth-utils', () => {
         },
       };
 
-      vi.mocked(auth).mockResolvedValue(mockSession as any);
+      vi.mocked(sessionAuth).mockResolvedValue(mockSession as any);
 
       const result = await requireAuth();
 
@@ -38,7 +40,7 @@ describe('auth-utils', () => {
     });
 
     it('should redirect to /signin if session is null', async () => {
-      vi.mocked(auth).mockResolvedValue(null);
+      vi.mocked(sessionAuth).mockResolvedValue(null);
 
       // requireAuth calls redirect which throws (Next.js behavior)
       vi.mocked(redirect).mockImplementation(() => {
@@ -51,7 +53,7 @@ describe('auth-utils', () => {
     });
 
     it('should redirect to /signin if session has no user', async () => {
-      vi.mocked(auth).mockResolvedValue({} as any);
+      vi.mocked(sessionAuth).mockResolvedValue({} as any);
 
       vi.mocked(redirect).mockImplementation(() => {
         throw new Error('NEXT_REDIRECT');
@@ -74,7 +76,7 @@ describe('auth-utils', () => {
         },
       };
 
-      vi.mocked(auth).mockResolvedValue(mockSession as any);
+      vi.mocked(sessionAuth).mockResolvedValue(mockSession as any);
 
       const result = await requireAdmin();
 
@@ -92,7 +94,7 @@ describe('auth-utils', () => {
         },
       };
 
-      vi.mocked(auth).mockResolvedValue(mockSession as any);
+      vi.mocked(sessionAuth).mockResolvedValue(mockSession as any);
 
       vi.mocked(redirect).mockImplementation(() => {
         throw new Error('NEXT_REDIRECT');
@@ -104,7 +106,7 @@ describe('auth-utils', () => {
     });
 
     it('should redirect to /signin if not authenticated', async () => {
-      vi.mocked(auth).mockResolvedValue(null);
+      vi.mocked(sessionAuth).mockResolvedValue(null);
 
       vi.mocked(redirect).mockImplementation(() => {
         throw new Error('NEXT_REDIRECT');
@@ -125,7 +127,7 @@ describe('auth-utils', () => {
         },
       };
 
-      vi.mocked(auth).mockResolvedValue(mockSession as any);
+      vi.mocked(sessionAuth).mockResolvedValue(mockSession as any);
 
       vi.mocked(redirect).mockImplementation(() => {
         throw new Error('NEXT_REDIRECT');

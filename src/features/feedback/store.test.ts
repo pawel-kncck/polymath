@@ -1,0 +1,9 @@
+// @vitest-environment node
+import { mkdtemp,rm,readdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect,it,vi } from 'vitest';
+import { readFeedback,saveFeedback } from './store';
+import type { FeedbackRecord } from './model';
+it('stores immutable feedback and reloads it without duplicates',async()=>{const root=await mkdtemp(join(tmpdir(),'polymath-feedback-'));const record:FeedbackRecord={schemaVersion:1,id:'12345678-1234-4123-8123-123456789012',createdAt:'2026-11-08T20:00:00Z',pathname:'/dev/matematyka',comment:'Spacing issue',target:{kind:'area',rect:{x:0,y:0,width:100,height:100}},context:{view:'home',taskId:null,sessionId:null,topic:null,prompt:null,contentVersion:'2026-11-09'},viewport:{width:1000,height:800,scrollX:0,scrollY:0,devicePixelRatio:1},screenshot:null,captureError:'Unavailable'};try{expect(await readFeedback(join(root,'empty'))).toEqual([]);await saveFeedback(record,root);await saveFeedback({...record,comment:'Changed'},root);expect(await readdir(root)).toHaveLength(1);expect(await readFeedback(root)).toEqual([record]);}finally{await rm(root,{recursive:true,force:true});}});
+it('restricts feedback API to local development and validates payloads',async()=>{const {POST}=await import('@/app/api/dev/feedback/route');const req=(body:string,origin='http://localhost:3100')=>new Request('http://localhost:3100/api/dev/feedback',{method:'POST',headers:{origin,'content-type':'application/json'},body});try{vi.stubEnv('NODE_ENV','production');expect((await POST(req('{}'))).status).toBe(404);vi.stubEnv('NODE_ENV','development');expect((await POST(req('{}','https://evil.test'))).status).toBe(404);expect((await POST(req('{}'))).status).toBe(400);expect((await POST(req('invalid'))).status).toBe(400);expect((await POST(req('x'.repeat(4200001)))).status).toBe(413);}finally{vi.unstubAllEnvs();}});

@@ -12,12 +12,13 @@ test.describe('Theme', () => {
   test('manually setting the sunrise cookie applies the gradient body', async ({
     page,
     context,
+    baseURL,
   }) => {
     await context.addCookies([
       {
         name: 'theme',
         value: 'sunrise',
-        url: 'http://localhost:3000',
+        url: baseURL!,
       },
     ]);
     await page.goto('/');
@@ -34,12 +35,13 @@ test.describe('Theme', () => {
   test('manually setting the dark cookie applies the dark theme class', async ({
     page,
     context,
+    baseURL,
   }) => {
     await context.addCookies([
       {
         name: 'theme',
         value: 'dark',
-        url: 'http://localhost:3000',
+        url: baseURL!,
       },
     ]);
     await page.goto('/');

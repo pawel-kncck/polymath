@@ -3,9 +3,7 @@ import { renderHook, act } from '@testing-library/react';
 import { useQuiz } from './useQuiz';
 import type { QuizItem } from '@/types/quiz';
 
-// Drives the hook to completion using REAL timers + flushed promises so
-// `setTimeout(... 800)` actually fires. The legacy useQuiz.test.ts uses fake
-// timers + waitFor which deadlocks (testing-library's poller is also mocked).
+// Advance feedback timers explicitly so completion assertions do not depend on polling.
 
 const items: QuizItem[] = [
   { id: '1', type: 'TEXT', content: { prompt: 'cat', answer: 'cats' } },

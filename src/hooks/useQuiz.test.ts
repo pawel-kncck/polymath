@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook, act, waitFor } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { renderHook, act } from '@testing-library/react';
 import { useQuiz } from './useQuiz';
 import type { QuizItem } from '@/types/quiz';
 
@@ -27,6 +27,10 @@ describe('useQuiz', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('should initialize with correct state', () => {
@@ -134,7 +138,7 @@ describe('useQuiz', () => {
     expect(result.current.feedback).toBeNull();
   });
 
-  it('should move to next question after correct answer', async () => {
+  it('should move to next question after correct answer', () => {
     const { result } = renderHook(() =>
       useQuiz({ items: mockItems, onComplete: mockOnComplete })
     );
@@ -152,15 +156,13 @@ describe('useQuiz', () => {
       vi.advanceTimersByTime(800);
     });
 
-    await waitFor(() => {
-      expect(result.current.currentIndex).toBe(1);
-      expect(result.current.currentItem).toEqual(mockItems[1]);
-      expect(result.current.userAnswer).toBe('');
-      expect(result.current.feedback).toBeNull();
-    });
+    expect(result.current.currentIndex).toBe(1);
+    expect(result.current.currentItem).toEqual(mockItems[1]);
+    expect(result.current.userAnswer).toBe('');
+    expect(result.current.feedback).toBeNull();
   });
 
-  it('should track progress correctly', async () => {
+  it('should track progress correctly', () => {
     const { result } = renderHook(() =>
       useQuiz({ items: mockItems, onComplete: mockOnComplete })
     );
@@ -174,12 +176,10 @@ describe('useQuiz', () => {
       vi.advanceTimersByTime(800);
     });
 
-    await waitFor(() => {
-      expect(result.current.progress).toEqual({ current: 2, total: 3 });
-    });
+    expect(result.current.progress).toEqual({ current: 2, total: 3 });
   });
 
-  it('should call onComplete after last question', async () => {
+  it('should call onComplete after last question', () => {
     const { result } = renderHook(() =>
       useQuiz({ items: mockItems, onComplete: mockOnComplete })
     );
@@ -194,10 +194,8 @@ describe('useQuiz', () => {
       });
     }
 
-    await waitFor(() => {
-      expect(mockOnComplete).toHaveBeenCalledTimes(1);
-      expect(result.current.isComplete).toBe(true);
-    });
+    expect(mockOnComplete).toHaveBeenCalledTimes(1);
+    expect(result.current.isComplete).toBe(true);
 
     const callArgs = mockOnComplete.mock.calls[0][0];
     expect(callArgs.score).toBe(3);
@@ -205,7 +203,7 @@ describe('useQuiz', () => {
     expect(callArgs.mistakes).toHaveLength(0);
   });
 
-  it('should record mistakes for incorrect answers', async () => {
+  it('should record mistakes for incorrect answers', () => {
     const { result } = renderHook(() =>
       useQuiz({ items: mockItems, onComplete: mockOnComplete })
     );
@@ -218,9 +216,7 @@ describe('useQuiz', () => {
     });
 
     // Answer second question correctly
-    await waitFor(() => {
-      expect(result.current.currentIndex).toBe(1);
-    });
+    expect(result.current.currentIndex).toBe(1);
 
     act(() => {
       result.current.setUserAnswer('boxes');
@@ -229,9 +225,7 @@ describe('useQuiz', () => {
     });
 
     // Answer third question correctly
-    await waitFor(() => {
-      expect(result.current.currentIndex).toBe(2);
-    });
+    expect(result.current.currentIndex).toBe(2);
 
     act(() => {
       result.current.setUserAnswer('babies');
@@ -239,9 +233,7 @@ describe('useQuiz', () => {
       vi.advanceTimersByTime(800);
     });
 
-    await waitFor(() => {
-      expect(mockOnComplete).toHaveBeenCalled();
-    });
+    expect(mockOnComplete).toHaveBeenCalled();
 
     const result_data = mockOnComplete.mock.calls[0][0];
     expect(result_data.score).toBe(2);
@@ -255,7 +247,7 @@ describe('useQuiz', () => {
     });
   });
 
-  it('should calculate time correctly', async () => {
+  it('should calculate time correctly', () => {
     const startTime = Date.now();
     vi.setSystemTime(startTime);
 
@@ -276,12 +268,10 @@ describe('useQuiz', () => {
       });
     }
 
-    await waitFor(() => {
-      expect(mockOnComplete).toHaveBeenCalled();
-    });
+    expect(mockOnComplete).toHaveBeenCalled();
 
     const result_data = mockOnComplete.mock.calls[0][0];
-    expect(result_data.time).toBe(10); // 10 seconds
+    expect(result_data.time).toBe(12); // 10 seconds plus three 800ms feedback delays
   });
 
   it('should reset quiz state', () => {

@@ -49,3 +49,9 @@ next-env.d.ts
 
 # Local source photos
 /sources/
+
+# Local database backups and restore checks
+/.local/
+
+# Generated design explorations stay on this machine, not in the source release.
+/output/

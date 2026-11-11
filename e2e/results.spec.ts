@@ -1,105 +1,80 @@
 import { test, expect } from '@playwright/test';
+import { MISSIONS } from '../src/features/biology/content';
 
-test.describe('Results (Manual Testing)', () => {
-  test('MANUAL: Quiz completion should save results to database', async ({
-    page,
-  }) => {
-    // This test documents what should be verified manually:
-    //
-    // 1. Sign in with Google OAuth
-    // 2. Complete a quiz (answer all questions)
-    // 3. View the results screen
-    // 4. Open Prisma Studio (npm run db:studio)
-    // 5. Navigate to the "Result" model
-    // 6. Verify that a new result was created with:
-    //    - Correct userId (matching signed-in user)
-    //    - Correct moduleId
-    //    - Correct score and total
-    //    - Time recorded
-    //    - Mistakes array populated
-    // 7. If a future results page exists, verify it displays past attempts
+// Opt in with local account credentials in .env. Never target a deployed app.
+test('local accounts persist a completed lesson and keep results private', async ({ browser, baseURL }) => {
+  test.skip(!process.env.LOCAL_STUDENT_EMAIL || !process.env.LOCAL_STUDENT_PASSWORD ||
+    !process.env.LOCAL_STUDENT2_EMAIL || !process.env.LOCAL_STUDENT2_PASSWORD ||
+    !process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD,
+    'Requires the local admin and two local student accounts described in README.md');
+  expect(['127.0.0.1', 'localhost', '[::1]']).toContain(new URL(baseURL!).hostname);
+  test.setTimeout(90_000);
 
-    expect(true).toBe(true); // Placeholder assertion
-  });
+  const student = await browser.newContext({ baseURL });
+  student.setDefaultTimeout(15_000);
+  const page = await student.newPage();
+  await page.goto('/signin?callbackUrl=/learn/biology');
+  await page.locator('#email').fill(process.env.LOCAL_STUDENT_EMAIL!);
+  await page.locator('#password').fill(process.env.LOCAL_STUDENT_PASSWORD!);
+  await page.locator('form:has(input[name="email"]) button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/learn\/biology$/);
+  await expect(page.locator('.geo-missions')).toBeVisible();
+  await page.goto('/progress');
+  const previousLinks = await page.locator('a[href^="/progress/"]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  await page.goto('/learn/biology');
+  const mission = MISSIONS[0];
+  await page.getByRole('button', { name: new RegExp(mission.title.replace('?', '\\?')) }).click();
+  await page.getByRole('button', { name: 'Rozpocznij test' }).click();
+  for (const [index, question] of mission.questions.entries()) {
+    await page.locator('.geo-options button').nth(question.correct).click();
+    await page.getByRole('button', { name: 'Sprawdź odpowiedź' }).click();
+    await page.getByRole('button', { name: index === mission.questions.length - 1 ? 'Zobacz wynik' : 'Następne pytanie' }).click();
+  }
+  await expect(page.locator('.geo-result-stats')).toContainText('6/6');
+  await expect(page.getByText('Wynik zapisany', { exact: false })).toBeVisible();
+  await page.goto('/progress');
+  await expect(page.getByTestId('progress-row')).toHaveCount(previousLinks.length + 1);
+  const newLinks = await page.locator('a[href^="/progress/"]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  const savedPath = newLinks.find(link => !previousLinks.includes(link))!;
+  expect(savedPath).toBeTruthy();
+  await student.close();
 
-  test('MANUAL: Results should display score and statistics', async ({ page }) => {
-    // Once on the results screen after completing a quiz:
-    //
-    // 1. Score should be displayed as fraction (e.g., "8/10")
-    // 2. Percentage should be calculated and shown (e.g., "80%")
-    // 3. Time should be formatted as MM:SS
-    // 4. Perfect scores should show celebration emoji (🎉)
-    // 5. Mistakes section should list each incorrect answer with:
-    //    - Question prompt
-    //    - User's incorrect answer
-    //    - Correct answer
-    // 6. "Try Again" button should be visible
-    // 7. "Choose Another Module" button should be visible
+  // A fresh browser has no cookies or localStorage: progress must come from PostgreSQL.
+  const fresh = await browser.newContext({ baseURL });
+  const freshPage = await fresh.newPage();
+  await freshPage.goto('/signin?callbackUrl=/learn/biology');
+  await freshPage.locator('#email').fill(process.env.LOCAL_STUDENT_EMAIL!);
+  await freshPage.locator('#password').fill(process.env.LOCAL_STUDENT_PASSWORD!);
+  await freshPage.locator('form:has(input[name="email"]) button[type="submit"]').click();
+  await expect(freshPage).toHaveURL(/\/learn\/biology$/);
+  await expect(freshPage.getByLabel(/Łącznie \d+ punktów/)).toBeVisible();
+  await expect(freshPage.getByLabel(/Łącznie \d+ punktów/)).not.toHaveAttribute('aria-label', 'Łącznie 0 punktów');
+  await freshPage.goto(savedPath);
+  await expect(freshPage.locator('main').first()).toContainText('6/6');
+  await fresh.close();
 
-    expect(true).toBe(true); // Placeholder assertion
-  });
+  const other = await browser.newContext({ baseURL });
+  const otherPage = await other.newPage();
+  await otherPage.goto('/signin?callbackUrl=/progress');
+  await otherPage.locator('#email').fill(process.env.LOCAL_STUDENT2_EMAIL!);
+  await otherPage.locator('#password').fill(process.env.LOCAL_STUDENT2_PASSWORD!);
+  await otherPage.locator('form:has(input[name="email"]) button[type="submit"]').click();
+  await expect(otherPage).toHaveURL(/\/progress$/);
+  await expect(otherPage.locator('h2').first()).toBeVisible();
+  await expect(otherPage.locator(`a[href="${savedPath}"]`)).toHaveCount(0);
+  const denied = await otherPage.goto(savedPath);
+  expect(denied?.status()).toBe(404);
+  await otherPage.goto('/admin/users');
+  await expect(otherPage).not.toHaveURL(/\/admin\/users/);
+  await other.close();
 
-  test('MANUAL: Retry button should restart quiz', async ({ page }) => {
-    // After completing a quiz and seeing results:
-    //
-    // 1. Click "Try Again" button
-    // 2. Quiz should restart from question 1
-    // 3. Questions should be reshuffled (may be in different order)
-    // 4. Progress should reset to "1/N"
-    // 5. User can complete quiz again
-    // 6. New result should be saved separately to database
-
-    expect(true).toBe(true); // Placeholder assertion
-  });
-
-  test('MANUAL: Choose Another Module should return to home', async ({ page }) => {
-    // After completing a quiz and seeing results:
-    //
-    // 1. Click "Choose Another Module" button
-    // 2. Should navigate back to home page (/)
-    // 3. Module cards should be visible
-    // 4. User can select a different quiz
-
-    expect(true).toBe(true); // Placeholder assertion
-  });
-
-  test('MANUAL: Results should be user-specific', async ({ page }) => {
-    // To verify user isolation:
-    //
-    // 1. Sign in as User A
-    // 2. Complete a quiz
-    // 3. Note the result details
-    // 4. Sign out
-    // 5. Sign in as User B (different Google account)
-    // 6. If results page exists, User B should NOT see User A's results
-    // 7. In Prisma Studio, verify results have correct userId
-
-    expect(true).toBe(true); // Placeholder assertion
-  });
-});
-
-test.describe('Results Data Integrity', () => {
-  test('MANUAL: Verify result data structure in database', async ({ page }) => {
-    // After completing a quiz, verify in Prisma Studio:
-    //
-    // Result record should have:
-    // - id: UUID
-    // - userId: UUID (matching authenticated user)
-    // - moduleId: UUID (matching selected module)
-    // - score: Integer (number of correct answers)
-    // - total: Integer (total number of questions)
-    // - time: Integer (seconds taken to complete)
-    // - mistakes: JSON array with structure:
-    //   [
-    //     {
-    //       "itemId": "...",
-    //       "prompt": "cat",
-    //       "correctAnswer": "cats",
-    //       "userAnswer": "wrong"
-    //     }
-    //   ]
-    // - createdAt: Timestamp
-
-    expect(true).toBe(true); // Placeholder assertion
-  });
+  const admin = await browser.newContext({ baseURL });
+  const adminPage = await admin.newPage();
+  await adminPage.goto('/signin?callbackUrl=/admin/users');
+  await adminPage.locator('#email').fill(process.env.ADMIN_EMAIL!);
+  await adminPage.locator('#password').fill(process.env.ADMIN_PASSWORD!);
+  await adminPage.locator('form:has(input[name="email"]) button[type="submit"]').click();
+  await expect(adminPage).toHaveURL(/\/admin\/users$/);
+  await expect(adminPage.getByRole('cell', { name: process.env.LOCAL_STUDENT_EMAIL!, exact: true })).toBeVisible();
+  await admin.close();
 });

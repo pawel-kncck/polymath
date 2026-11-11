@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "country": "PL",
+  "grade": 5,
+  "schoolYear": "2026/2027",
+  "reviewedAt": "2026-11-11",
+  "curriculumBasis": "2017 framework as amended by Dz.U. 2024 poz. 996; pre-2026-reform cohort",
+  "allocation": "Editorial chapter plan; official requirements are stage-level unless noted",
+  "chapters": [
+    {
+      "id": "mathematics-5-01",
+      "title": "Liczby naturalne i działania",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI I; II.1–5,8–10,15",
+      "outcomes": "Read, compare and round natural numbers; calculate with order of operations; explain remainders and estimate results.",
+      "assessmentFormats": [
+        "number-line",
+        "calculation",
+        "explain an estimate"
+      ],
+      "designNotes": "Use whole-number arithmetic before fractions.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-02",
+      "title": "Dzielniki, wielokrotności, NWD i NWW",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI II.6–7,11–14",
+      "outcomes": "Apply divisibility by 2,3,4,5,9,10,100; distinguish primes and composites; factor numbers; calculate and verify GCD/LCM.",
+      "assessmentFormats": [
+        "factorisation",
+        "sets",
+        "counterexample",
+        "word problem"
+      ],
+      "designNotes": "Lists build meaning; explicitly progress to prime-factor methods. At most three-digit inputs within the statutory factor constraint.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-03",
+      "title": "Ułamki zwykłe",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI IV.1–5,7,12; V.1,3–4",
+      "outcomes": "Represent fractions, simplify, compare and use common denominators; convert mixed numbers; calculate and find a fraction of a quantity.",
+      "assessmentFormats": [
+        "fraction model",
+        "number-line",
+        "calculation",
+        "context"
+      ],
+      "designNotes": "Depends on divisors and multiples. Sequence operations gradually.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-04",
+      "title": "Ułamki dziesiętne",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI IV.6–12; V.2,6–7",
+      "outcomes": "Read decimal place value, convert terminating fractions, compare, round and calculate with decimals in money and measurement.",
+      "assessmentFormats": [
+        "place-value table",
+        "calculation",
+        "practical problem"
+      ],
+      "designNotes": "Recurring expansions and harder mixed expressions remain later IV–VI progression, not a grade-5 completion claim.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-05",
+      "title": "Liczby całkowite",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI III",
+      "outcomes": "Locate and compare negative numbers; interpret absolute value and simple integer calculations in temperature and height contexts.",
+      "assessmentFormats": [
+        "number-line",
+        "temperature",
+        "explain order"
+      ],
+      "designNotes": "Proposed introduction in grade 5; depth follows the school programme.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-06",
+      "title": "Proste, odcinki i kąty",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI VII–VIII",
+      "outcomes": "Identify parallel/perpendicular lines; measure segments and angles; draw angles and use angle relationships.",
+      "assessmentFormats": [
+        "drawing",
+        "measurement",
+        "identify and explain"
+      ],
+      "designNotes": "Use a ruler/protractor and retain a practical assessment beyond multiple choice.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-07",
+      "title": "Wielokąty, koło i okrąg",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI IX",
+      "outcomes": "Classify triangles and quadrilaterals; use triangle angle sums; recognise symmetry and circle parts.",
+      "assessmentFormats": [
+        "classify diagram",
+        "construction",
+        "angle problem"
+      ],
+      "designNotes": "Include triangle construction and existence; avoid judging figures from appearance alone.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-08",
+      "title": "Pola figur i jednostki",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI XI.2–5",
+      "outcomes": "Calculate perimeters and areas of rectangles, triangles, parallelograms, rhombi and trapezia; convert relevant units.",
+      "assessmentFormats": [
+        "decompose diagram",
+        "calculate",
+        "select unit"
+      ],
+      "designNotes": "Distinguish perimeter from area; derive formulas through rearrangement.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-09",
+      "title": "Bryły",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI X; XI.6–7",
+      "outcomes": "Recognise solids and nets; build cuboids and cubes; calculate their surface areas and volumes.",
+      "assessmentFormats": [
+        "net matching",
+        "build model",
+        "measurement"
+      ],
+      "designNotes": "Other prisms, pyramids, cylinders, cones and spheres are recognition tasks here.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "mathematics-5-10",
+      "title": "Matematyka w praktyce",
+      "sourceId": "mathematics-2024",
+      "requirementRefs": "IV–VI XII–XIV; VI",
+      "outcomes": "Use time, calendars, scales, units and data; solve multi-step problems; express simple relationships and unknowns.",
+      "assessmentFormats": [
+        "table/chart",
+        "map scale",
+        "word problem",
+        "simple equation"
+      ],
+      "designNotes": "Distributed across chapters. Full IV–VI percentages, speed and algebra are not all promised as grade-5 requirements.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "geography-5-01",
+      "title": "Mapa i plan",
+      "sourceId": "geography-2024",
+      "requirementRefs": "I.1–4",
+      "outcomes": "Use a map legend and scale; calculate distances; connect a local plan with observations outdoors.",
+      "assessmentFormats": [
+        "map reading",
+        "distance calculation",
+        "field observation"
+      ],
+      "designNotes": "Build on direction and units from earlier learning; existing geography prototype is partial coverage.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "geography-5-02",
+      "title": "Krajobrazy Polski: przyroda",
+      "sourceId": "geography-2024",
+      "requirementRefs": "II.1–5",
+      "outcomes": "Locate and compare the Tatras, Kraków–Częstochowa Upland, Mazovian Lowland, Masurian Lakeland and Słowińskie Coast.",
+      "assessmentFormats": [
+        "map location",
+        "photo comparison",
+        "explain a relationship"
+      ],
+      "designNotes": "Teach landscape components and natural/cultural heritage together.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "geography-5-03",
+      "title": "Krajobrazy Polski: działalność człowieka",
+      "sourceId": "geography-2024",
+      "requirementRefs": "II.1–7",
+      "outcomes": "Compare Warsaw, industrial Upper Silesia and agricultural Lublin Upland; evaluate human landscape changes and propose local improvements.",
+      "assessmentFormats": [
+        "photo evidence",
+        "map",
+        "local investigation"
+      ],
+      "designNotes": "Combine natural conditions with settlement, work and land use; avoid lists of trivia.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "geography-5-04",
+      "title": "Lądy i oceany",
+      "sourceId": "geography-2024",
+      "requirementRefs": "III.1–3",
+      "outcomes": "Locate continents, oceans, hemispheres and reference lines; follow early geographical voyages using physical features.",
+      "assessmentFormats": [
+        "globe/map labels",
+        "route interpretation"
+      ],
+      "designNotes": "Latitude/longitude calculations and Earth motions belong to later chapters of the stage.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "geography-5-05",
+      "title": "Krajobrazy świata i klimat",
+      "sourceId": "geography-2024",
+      "requirementRefs": "IV.1–7",
+      "outcomes": "Locate and compare equatorial/temperate forests, savanna/steppe, hot/ice deserts, taiga/tundra, Mediterranean and Himalayan landscapes.",
+      "assessmentFormats": [
+        "climograph",
+        "paired photo comparison",
+        "map"
+      ],
+      "designNotes": "Read temperature and precipitation; relate climate, organisms and human life. Compare zonation with mountain belts.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "biology-5-01",
+      "title": "Jak badać życie",
+      "sourceId": "biology-2024",
+      "requirementRefs": "Wymagania ogólne II–IV; I.1,6",
+      "outcomes": "Identify life processes and organisation levels; distinguish observation from experiment; formulate questions, hypotheses and evidence-based conclusions.",
+      "assessmentFormats": [
+        "experiment plan",
+        "control selection",
+        "observation journal"
+      ],
+      "designNotes": "Scientific practice runs through every chapter; include hands-on observations.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "biology-5-02",
+      "title": "Komórka",
+      "sourceId": "biology-2024",
+      "requirementRefs": "I.2–3",
+      "outcomes": "Recognise cell structures and their functions; compare bacterial, plant and animal cells using diagrams and microscopy.",
+      "assessmentFormats": [
+        "label diagram",
+        "compare",
+        "microscope observation"
+      ],
+      "designNotes": "Teach membrane, cytoplasm, nucleus, chloroplast, mitochondrion, vacuole and wall in context.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "biology-5-03",
+      "title": "Czynności życiowe",
+      "sourceId": "biology-2024",
+      "requirementRefs": "I.4–6",
+      "outcomes": "Explain photosynthesis, aerobic respiration and fermentation; identify inputs, outputs and conditions; plan simple investigations.",
+      "assessmentFormats": [
+        "process model",
+        "data interpretation",
+        "experiment"
+      ],
+      "designNotes": "Include photosynthesis factors and carbon dioxide from yeast fermentation; distinguish respiration from breathing.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "biology-5-04",
+      "title": "Klasyfikacja, wirusy i bakterie",
+      "sourceId": "biology-2024",
+      "requirementRefs": "II.1–3",
+      "outcomes": "Classify organisms by evidence; explain why viruses are not organisms; describe bacteria and their roles, transmission and prevention.",
+      "assessmentFormats": [
+        "classification key",
+        "comparison",
+        "scenario"
+      ],
+      "designNotes": "Keep disease examples within the official list. Protists may be enrichment, not a separate required 2024 unit.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "biology-5-05",
+      "title": "Grzyby i porosty",
+      "sourceId": "biology-2024",
+      "requirementRefs": "II.5",
+      "outcomes": "Recognise fungi, their habitats, feeding and respiration; compare unicellular/multicellular forms and explain ecological and human roles.",
+      "assessmentFormats": [
+        "photo identification",
+        "explain role",
+        "compare cells"
+      ],
+      "designNotes": "Include lichen-forming fungi. Never use app identification to decide whether wild mushrooms are edible.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "biology-5-06",
+      "title": "Mchy, paprocie i nagonasienne",
+      "sourceId": "biology-2024",
+      "requirementRefs": "II.4.1–3,5",
+      "outcomes": "Observe and identify mosses and ferns; recognise gymnosperm features using pine and native conifers; explain importance.",
+      "assessmentFormats": [
+        "specimen/photo key",
+        "field journal",
+        "compare"
+      ],
+      "designNotes": "Classify unfamiliar examples from observable traits rather than memorising one picture.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    },
+    {
+      "id": "biology-5-07",
+      "title": "Rośliny okrytonasienne",
+      "sourceId": "biology-2024",
+      "requirementRefs": "II.4.4–5",
+      "outcomes": "Recognise growth forms and organs; explain flower parts, seed dispersal and germination; identify native deciduous trees and plant roles.",
+      "assessmentFormats": [
+        "organ/function",
+        "experiment",
+        "image classification"
+      ],
+      "designNotes": "Test one germination factor at a time with a control; include evidence from real observations.",
+      "status": "planned",
+      "allocation": "proposed-grade-5-sequence"
+    }
+  ]
+}

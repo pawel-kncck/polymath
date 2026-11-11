@@ -1,0 +1,35 @@
+[
+  {
+    "id": "geography-2024",
+    "url": "https://eli.gov.pl/api/acts/DU/2024/996/text.html",
+    "document": "Dz.U. 2024 poz. 996, załącznik nr 1",
+    "section": "GEOGRAFIA",
+    "retrievedAt": "2026-11-11",
+    "path": "sources/geography-2024.txt",
+    "sha256": "fe2006e7a8a00cb1099427be458d6dc6cc90777a8eb6ba61c960c852cd9d681a",
+    "scope": "Full subject text for primary school; not exclusively grade 5",
+    "extraction": "HTML text nodes, whitespace normalized, bounded by consecutive subject headings in Annex 1. Official legal text; no publisher worksheets."
+  },
+  {
+    "id": "biology-2024",
+    "url": "https://eli.gov.pl/api/acts/DU/2024/996/text.html",
+    "document": "Dz.U. 2024 poz. 996, załącznik nr 1",
+    "section": "BIOLOGIA",
+    "retrievedAt": "2026-11-11",
+    "path": "sources/biology-2024.txt",
+    "sha256": "9b3c2ce2e955d7acfda6389101ace450a7dd191d1bc028248a2017cba32cde04",
+    "scope": "Full subject text for primary school; not exclusively grade 5",
+    "extraction": "HTML text nodes, whitespace normalized, bounded by consecutive subject headings in Annex 1. Official legal text; no publisher worksheets."
+  },
+  {
+    "id": "mathematics-2024",
+    "url": "https://eli.gov.pl/api/acts/DU/2024/996/text.html",
+    "document": "Dz.U. 2024 poz. 996, załącznik nr 1",
+    "section": "MATEMATYKA",
+    "retrievedAt": "2026-11-11",
+    "path": "sources/mathematics-2024.txt",
+    "sha256": "621989f42c41fde945a1b9714a49183c2013df21e41f04dbd7ca045a49cadb74",
+    "scope": "Full subject text for primary school; not exclusively grade 5",
+    "extraction": "HTML text nodes, whitespace normalized, bounded by consecutive subject headings in Annex 1. Official legal text; no publisher worksheets."
+  }
+]

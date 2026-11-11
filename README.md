@@ -1,19 +1,19 @@
-# 🧠 Polymath
+# Polymath
 
-**Polymath** is a scalable, subject-agnostic learning platform designed to help students master various domains—from English Vocabulary to Algebra and Geometry.
+A learning application for Polish grade 5, with Mathematics, Geography and Biology prototypes. The current local release is **0.3.0**.
 
-Built originally to teach English Plurals to B1 students, it utilizes a flexible architecture that allows new subjects (Math, Logic, Science) to be added without changing the database schema.
+## Start here
 
-## ✨ Features
+- [Grade-5 curriculum and chapter plan](docs/curriculum/grade-5/README.md)
+- [Documentation index](docs/README.md)
+- [Version 3 changes](docs/releases/0.3.0.md)
+- [Question and session architecture](docs/number-lab-architecture.md)
 
-- **Email + Password Authentication** — admin-managed accounts, no OAuth
-- **Admin panel** — create users, reset passwords, delete accounts at `/admin/users`
-- **Interactive Quizzes** — English Plurals module with 10 practice questions
-- **Real-time Feedback** — Green flash for correct, red shake for incorrect answers
-- **Progress Tracking** — See your score, time, and review mistakes
-- **Responsive Design** — Works on desktop and mobile devices
-- **Dark Mode Support** — Automatic theme switching
-- **Bilingual UI** — Polish / English with locale-aware content
+For the local mathematics notebook, run `npm install` and `npm run dev:local`, then open <http://127.0.0.1:3100/dev/matematyka>. It stores answers and feedback on this laptop without requiring the application database. Keep the same checkout and browser profile to retain drafts; disk-backed history is restored automatically.
+
+The authenticated application uses PostgreSQL and admin-managed accounts. Existing Geography and Biology activities are partial prototypes; curriculum plans do not imply all chapters are implemented. The legacy English module is retained.
+
+Private learner data and generated design explorations remain local in ignored directories. See the documentation index for storage boundaries.
 
 ## 🚀 Tech Stack
 
@@ -75,7 +75,7 @@ The frontend `QuizRunner` component switches its rendering logic based on the `t
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/your-username/polymath.git
+git clone https://github.com/pawel-kncck/polymath.git
 cd polymath
 npm install
 ```
@@ -132,6 +132,68 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000) and sign in with the admin credentials you set in `.env`.
 
 Additional users are created from `/admin/users` (admin-only).
+
+---
+
+## Persistent local testing (port 3100)
+
+Use `npm run dev:local` to start the full app at http://127.0.0.1:3100.
+This leaves port 3000 available for other applications. Set
+`AUTH_URL="http://127.0.0.1:3100"` in `.env`; use the same hostname when signing in.
+
+The local setup uses PostgreSQL 16, the `polymath_dev` database, and a dedicated
+`polymath_local` application role. Homebrew runs PostgreSQL as a login service:
+
+```bash
+brew services start postgresql@16
+# Use the project's Node 24 runtime on Apple Silicon Homebrew:
+export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
+npm run dev:local
+```
+
+The database lives outside this checkout in Homebrew's PostgreSQL data directory.
+Accounts, module permissions, and saved results survive restarting the app,
+PostgreSQL, or the Mac. Keep `.env` for the connection settings and stable auth
+secret. `npm run db:reset` erases that data; ordinary startup does not reset or
+reseed anything. Keep database backups before migrations or other updates.
+The initial setup backup is `.local/backups/2026-11-04-setup.dump` (ignored by
+Git); it was restored successfully into a temporary database to verify recovery.
+For a future recovery, create a new local database and use PostgreSQL 16's
+`pg_restore --no-owner --exit-on-error -d <new-local-database> <backup-file>`.
+Point `.env` at that database only after checking the restored data.
+
+For a fresh local database, after configuring `.env`:
+
+```bash
+npx prisma generate
+npx prisma migrate deploy
+npm run db:seed
+```
+
+The seed creates only the admin; lesson content is bundled with the code.
+Sign in as the admin, create students at `/admin/users`, and grant module access.
+This machine's initial setup includes `admin@polymath.test`, `student@polymath.test`,
+and `student2@polymath.test`, with all current modules granted to both students.
+Their generated passwords are in the ignored, private `.env.accounts.txt` file
+and corresponding `.env` variables. New modules need new access grants.
+Use separate browser profiles to keep multiple accounts signed in simultaneously.
+
+```bash
+npm test -- --run
+npm run test:e2e -- --workers=2
+```
+
+Playwright defaults to port 3100 and can start `dev:local` automatically. To test
+an already running server on another port, set `PLAYWRIGHT_BASE_URL` explicitly.
+The authenticated result test reads `ADMIN_EMAIL`, `ADMIN_PASSWORD`,
+`LOCAL_STUDENT_EMAIL`, `LOCAL_STUDENT_PASSWORD`, `LOCAL_STUDENT2_EMAIL`, and
+`LOCAL_STUDENT2_PASSWORD` from `.env`. It only permits a loopback browser URL and
+skips when these accounts are not configured. It completes a biology mission,
+checks the saved result from a fresh browser, verifies student isolation and
+admin access, and deliberately leaves the completed attempt in local history.
+For repeated automated runs, use separate test accounts/database from manual
+practice data. The `/dev/biology` and `/dev/geography` routes still use browser
+storage; use `/learn/biology` and `/learn/geography` for account-backed progress.
 
 ---
 
